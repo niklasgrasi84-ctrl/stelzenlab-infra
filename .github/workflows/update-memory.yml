@@ -1,0 +1,50 @@
+name: Sync Agent Memory
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'AGENTS.md'
+  workflow_dispatch:
+
+jobs:
+  sync-memory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Log Update
+        run: |
+          echo "=== Agent Memory Update ==="
+          echo "Updated at: $(date)"
+          echo "Repo: ${{ github.repository }}"
+          echo "Commit: ${{ github.sha }}"
+          echo ""
+          echo "AGENTS.md summary:"
+          head -20 AGENTS.md
+      
+      - name: Create backup
+        run: |
+          mkdir -p backups
+          cp AGENTS.md backups/AGENTS.md.$(date +%Y%m%d-%H%M%S)
+
+  create-session-log:
+    runs-on: ubuntu-latest
+    needs: sync-memory
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Create session log
+        run: |
+          echo "# Session Log - $(date)" > session-log.md
+          echo "" >> session-log.md
+          echo "Updated AGENTS.md" >> session-log.md
+          echo "Commit: ${{ github.sha }}" >> session-log.md
+          
+      - name: Commit session log
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add session-log.md
+          git commit -m "chore: add session log $(date)"
+          git push
