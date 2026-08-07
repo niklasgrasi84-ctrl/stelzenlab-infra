@@ -49,6 +49,31 @@ Bevor du irgendetwas tust, lies IMMER zuerst die Notion Agent Memory Seite:
 - n8n-setup-n8n-1, n8n-setup-ollama-1
 - voice-stack-livekit, hermes + alle Dependencies
 
-### Monitoring:
-- Cronjob: /root/container-monitor.sh (alle 5 Min)
-- Log: /var/log/container-monitor.log
+---
+
+## 🤖 Hermes Supervisor System (07.08.2026)
+
+### Scripts:
+- `/root/hermes_supervisor.sh` - Auto-Recovery (Hauptscript)
+- `/root/backup.sh` - Tägliches Backup
+- `/root/docker-cleanup.sh` - Wöchentliches Cleanup
+
+### Cronjobs:
+| Task | Wann | Script |
+|------|------|--------|
+| Hermes Auto-Recovery | Alle 10 Min | `/root/hermes_supervisor.sh` |
+| Backup | Täglich 3:00 | `/root/backup.sh` |
+| Docker Cleanup | So 4:00 | `/root/docker-cleanup.sh` |
+
+### Telegram Alerts:
+- Bot: @StelzenlabAlert_bot
+- Token: `7722529922:AAHR46PjZnA8hTvYe4Pjz-5UTHlSwTh4sC0`
+- Chat ID: `5404909619`
+
+### Überwachte Container:
+- stelzenlab-website
+- contact-backend
+- n8n-setup-npm-1, n8n-setup-n8n-1
+- n8n-setup-ollama-1
+- voice-stack-livekit
+- hermes
