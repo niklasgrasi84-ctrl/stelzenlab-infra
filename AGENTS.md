@@ -89,3 +89,48 @@ Bevor du irgendetwas tust, lies IMMER zuerst die Notion Agent Memory Seite:
 - ✅ RAM Monitoring (<500MB Alert)
 - ✅ Logs sammeln bei Fehlern
 - ✅ Tägliche System-Stats
+
+---
+
+## 🧠 Hermes Memory System (mit Supabase)
+
+### Architektur:
+```
+Hermes AI → Memory API (8091) → PostgreSQL + pgvector (5437)
+                                    ↓
+                              Ollama Embeddings (11434)
+```
+
+### Komponenten:
+| Service | Port | Container | Beschreibung |
+|---------|------|----------|--------------|
+| Memory API | 8091 | hermes-memory-api | FastAPI Server |
+| PostgreSQL + pgvector | 5437 | hermes-db | Datenbank mit Vector Support |
+| Ollama | 11434 | hermes-ollama | Lokale Embeddings |
+
+### Datenbank Schema:
+- `tenants` - Unternehmen/Kunden
+- `company_memory` - Unternehmenswissen mit Vector Embeddings
+- `customer_memory` - Kundenwissen
+- `conversation_memory` - Gesprächssummaries
+- `feedback_memory` - Feedback und Learnings
+- `agent_rules` - Individuelle Regeln pro Tenant
+
+### API Endpoints:
+```
+POST /tenant/create          → Tenant erstellen
+GET  /tenant/{id}/context    → Kontext laden
+POST /memory/store           → Memory speichern
+POST /memory/search          → Vector Search
+POST /customer/memory/store   → Kunden-Memory
+POST /conversation/analyze     → Gespräch analysieren
+POST /feedback/create         → Feedback speichern
+GET  /feedback/{tid}/insights → Insights
+POST /rules/add              → Regel hinzufügen
+GET  /rules/{tid}            → Regeln abrufen
+```
+
+### Connection String:
+```
+postgresql://postgres:supabase_secure_2024_postgres@hermes-db:5432/postgres
+```
