@@ -27,3 +27,28 @@ Bevor du irgendetwas tust, lies IMMER zuerst die Notion Agent Memory Seite:
 1. Session Start → Notion Agent Memory lesen
 2. Arbeiten
 3. Session Ende → Notion Agent Memory aktualisieren
+
+---
+
+## 🧹 Server Cleanup (07.08.2026)
+
+### Entfernt:
+- Langfuse + Postgres
+- OpenManus (4 Container)
+- Voice AI Server + TTS
+- Prometheus + Grafana
+- OpenHands (läuft in Cloud)
+
+### Ergebnis:
+- **Vorher:** 78% (149GB/193GB)
+- **Nachher:** 63% (121GB/193GB)
+- **Freigegeben:** 26GB
+
+### Auto-Restart aktiviert für:
+- stelzenlab-website, contact-backend, n8n-setup-npm-1
+- n8n-setup-n8n-1, n8n-setup-ollama-1
+- voice-stack-livekit, hermes + alle Dependencies
+
+### Monitoring:
+- Cronjob: /root/container-monitor.sh (alle 5 Min)
+- Log: /var/log/container-monitor.log
