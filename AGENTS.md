@@ -53,15 +53,21 @@ Bevor du irgendetwas tust, lies IMMER zuerst die Notion Agent Memory Seite:
 
 ## 🤖 Hermes Supervisor System (07.08.2026)
 
+### Hermes Konfiguration:
+- **LLM:** Ollama (llama3.1:8b) statt Groq Cloud
+- **Postgres:** hermes-postgres
+- **Redis:** hermes-redis
+- **Ollama:** hermes-ollama (Port 11434)
+
 ### Scripts:
-- `/root/hermes_supervisor.sh` - Auto-Recovery (Hauptscript)
+- `/root/hermes_intelligent_supervisor.sh` - **Intelligenter Supervisor** (PRIMARY)
 - `/root/backup.sh` - Tägliches Backup
 - `/root/docker-cleanup.sh` - Wöchentliches Cleanup
 
 ### Cronjobs:
 | Task | Wann | Script |
 |------|------|--------|
-| Hermes Auto-Recovery | Alle 10 Min | `/root/hermes_supervisor.sh` |
+| **Hermes Intelli-Supervisor** | Alle 10 Min | `/root/hermes_intelligent_supervisor.sh` |
 | Backup | Täglich 3:00 | `/root/backup.sh` |
 | Docker Cleanup | So 4:00 | `/root/docker-cleanup.sh` |
 
@@ -71,9 +77,15 @@ Bevor du irgendetwas tust, lies IMMER zuerst die Notion Agent Memory Seite:
 - Chat ID: `5404909619`
 
 ### Überwachte Container:
-- stelzenlab-website
-- contact-backend
+- stelzenlab-website, contact-backend
 - n8n-setup-npm-1, n8n-setup-n8n-1
 - n8n-setup-ollama-1
 - voice-stack-livekit
 - hermes
+
+### Intelli-Supervisor Features:
+- ✅ Container Auto-Recovery
+- ✅ Disk Space Monitoring (>85% Alert)
+- ✅ RAM Monitoring (<500MB Alert)
+- ✅ Logs sammeln bei Fehlern
+- ✅ Tägliche System-Stats
