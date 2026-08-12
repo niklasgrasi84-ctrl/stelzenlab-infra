@@ -37,6 +37,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# generated PWA icon raster set — regenerated from public/icons/icon.svg by
+# scripts/generate-icons.mjs (runs automatically via predev/prebuild)
+/public/icons/*.png
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
